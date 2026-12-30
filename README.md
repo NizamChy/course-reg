@@ -1,54 +1,48 @@
-# Course Registration App
+# Course Registration
 
-## Overview
+[![CI](https://github.com/NizamChy/course-reg/actions/workflows/ci.yml/badge.svg)](https://github.com/NizamChy/course-reg/actions/workflows/ci.yml)
 
-This is a course registration web application built using React. It allows users to select and register for courses, keeping track of their selected courses' credit hours and remaining credit hours.
+Plan a semester: pick computer science courses within 20 credit hours.
+
+**[Live site](https://course-reg-cs.netlify.app)**
 
 ## Features
 
-- **Course Selection**: Users can browse through a list of available courses, view course details, and select courses they want to register for.
+- The semester is drawn to scale, and each course takes as much room as its credit hours.
+- Point at a course to see where it would go.
+- Courses that no longer fit say so, with the hours that are left.
+- The total price and hours are always up to date.
+- Your choices are kept in the browser.
 
-- **Credit Hour Management**: The app keeps track of the total credit hours selected by the user and displays the remaining credit hours, preventing users from exceeding the maximum limit.
+## Tech stack
 
-- **Course Details**: Course details such as name, description, price, and credit hours are displayed for each course.
+React, TypeScript, Vite, Tailwind CSS, Vitest, ESLint and Prettier. Hosted on Netlify. There is no server or database.
 
-## State Management
+## Getting started
 
-State management is a crucial aspect of this project, and it is handled using React's built-in `useState` hook and `Context API`. Here's how state is managed in the project:
+You need Node.js 22.
 
-### `Home` Component
+```bash
+git clone https://github.com/NizamChy/course-reg.git
+cd course-reg
+npm install
+npm run dev
+```
 
-- `allCourses`: This state variable holds the list of all available courses. It is initially empty and is populated with course data fetched from a JSON file using the `useEffect` hook.
+Open `http://localhost:5173`. No configuration is needed.
 
-- `selectedCourses`: This state variable stores the courses that the user has selected for registration. It is initialized as an empty array and is updated when the user selects a course.
+## Changing the courses
 
-- `remaining`: This state variable tracks the remaining credit hours that the user can register for. It starts with a value of 20 and is updated when courses are selected or deselected.
+Courses are in `src/lib/courses.ts`, with prices in cents. The limit of 20 hours is in `src/lib/plan.ts`.
 
-- `totalCredit`: This state variable holds the total credit hours of the selected courses. It is updated whenever a course is selected or deselected.
+## Checks
 
-- The `handleSelectCourse` function is responsible for managing the state related to course selection. It checks if a course is already selected, calculates the total credit hours, and updates the state accordingly.
+```bash
+npm run lint
+npm run format:check
+npm run typecheck
+npm test
+npm run build
+```
 
-### `Cart` Component
-
-- The `Cart` component receives the `selectedCourses`, `remaining`, and `totalCredit` as props.
-
-- It displays the user's selected courses, the remaining credit hours, and the total credit hours.
-
-
-## Used Technologies
-
-### Front End
-
-- **React**: The project is built using React, a popular JavaScript library for building user interfaces.
-
-- **Context API**: React Context API is used for state management, providing a centralized store for data used throughout the application.
-
-- **Conditional Rendering**: Conditional rendering techniques are used to display different content based on user interactions and state.
-
-- **Render Props**: Render props pattern is employed for component composition and sharing functionality.
-
-## Contributing
-
-Feel free to contribute to this project by opening issues or submitting pull requests.
-
-
+GitHub Actions runs the same checks on every pull request.
